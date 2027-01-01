@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: camel-components
+  main:
+    banner-mode: off
+  mvc:
+    servlet:
+      load-on-startup: 1   # ready before the first message
+
+logging:
+  pattern:
+    # one short line per log entry, and only the root cause of an error
+    console: "%d{HH:mm:ss} %-5level %-24.24logger{0} : %.-110replace(%msg){'(?s)\\n.*', ''}%n%rEx{0}"

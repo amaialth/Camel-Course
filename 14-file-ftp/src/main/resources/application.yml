@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: camel-file-ftp
+  main:
+    banner-mode: off
+
+camel:
+  main:
+    run-controller: true   # keep the app running without a web server
+
+partner:
+  password: demo   # only for the small test server in this project
+
+logging:
+  level:
+    org.apache.ftpserver: error
+    org.apache.mina: warn
+  pattern:
+    # one short line per log entry: no message history, no long ids
+    console: "%d{HH:mm:ss} %-5level %-24logger{0} : %replace(%replace(%msg){'(?s)\\n.*', ''}){' for .MessageId.*?[)]', ''}%n%ex{0}"

@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: camel-http-rest
+  main:
+    banner-mode: off
+
+logging:
+  level:
+    # only the lines we need: no web server details
+    org.apache.catalina: warn
+    org.springframework.boot.tomcat: warn
+    org.springframework.boot.web: warn
+    org.springframework.web: warn
+  pattern:
+    # one short line per log entry: no message history, no long ids
+    console: "%d{HH:mm:ss} %-5level %-24logger{0} : %replace(%replace(%msg){'(?s)\\n.*', ''}){' for .MessageId.*?[)]', ''}%n%ex{0}"

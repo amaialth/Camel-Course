@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: camel-exchange
+  main:
+    banner-mode: off
+  mvc:
+    servlet:
+      load-on-startup: 1   # ready before the first message
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %-24logger{0} : %msg%n"   # short lines, easy to read
